@@ -324,3 +324,6 @@ themeBtn.addEventListener('click', () => {
     localStorage.setItem('site-theme', 'light');
   }
 });
+
+
+renderAll();
