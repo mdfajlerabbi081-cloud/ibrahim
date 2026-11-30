@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>তাকওয়া সোসাইটি</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="body">
+           
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">তাকওয়া সোসাইটি</div>
+        <nav>
+            <a href="#" class="active">Home</a>
+        </nav>
+      <button id="theme-btn" class="theme-btn" aria-label="Toggle Theme">
+  <span class="icon-sun">☀️</span>
+  <span class="icon-moon">🌙</span>
+</button>
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome -->
+        <section class="welcome">
+            <div>
+                <h1>স্বাগতম, তাকওয়া সোসাইটি</h1>
+                <p>আপনার সকল আর্থিক হিসাব এক জায়গায়</p>
+            </div>
+            <div class="date" id="today"></div>
+        </section>
+
+        <!-- Financial Cards -->
+        <section class="dashboard">
+            <div class="stat-card green">
+                <span>বর্তমান অ্যাকাউন্ট ব্যালেন্স</span>
+                <h2 id="balance">৳ ০</h2>
+                <p>বর্তমানে হাতে / ব্যাংকে থাকা টাকা</p>
+            </div>
+
+            <div class="stat-card blue">
+                <span>মোট জমা</span>
+                <h2 id="totalDeposit">৳ ০</h2>
+                <p>সদস্যদের সর্বমোট জমা</p>
+            </div>
+
+            <div class="stat-card orange">
+                <span>মোট লোন দেওয়া</span>
+                <h2 id="totalLoan">৳ ০</h2>
+                <p>সর্বমোট বিতরণ করা লোন</p>
+            </div>
+
+            <div class="stat-card purple">
+                <span>মোট খরজ</span>
+                <h2 id="totalFund">৳ ০</h2>
+                <p>ব্যালেন্স ও বকেয়া লোনসহ</p>
+            </div>
+        </section>
+
+        <!-- Member Information -->
+        <section class="panel">
+            <div class="section-heading">
+                <h2>সদস্যের তথ্য</h2>
+                <button onclick="showMemberForm()">+ নতুন সদস্য</button>
+            </div>
+
+            <div id="memberForm" class="form-box hidden">
+                <input type="text" id="memberName" placeholder="সদস্যের নাম">
+                <input type="tel" id="memberPhone" placeholder="মোবাইল নম্বর">
+                <input type="text" id="memberId" placeholder="সদস্য নম্বর">
+                <button onclick="addMember()">সদস্য যোগ করুন</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>সদস্য নম্বর</th>
+                            <th>সদস্যের নাম</th>
+                            <th>মোবাইল নম্বর</th>
+                            <th>মোট জমা</th>
+                            <th>বকেয়া লোন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Transaction -->
+        <section class="panel">
+            <div class="section-heading">
+                <h2>নতুন লেনদেন</h2>
+            </div>
+
+            <div class="form-box transaction-form">
+                <select id="transactionMember">
+                    <option value="">সদস্য নির্বাচন করুন</option>
+                </select>
+
+                <select id="transactionType">
+                    <option value="deposit">জমা</option>
+                    <option value="loan">লোন প্রদান</option>
+                    <option value="repayment">লোন পরিশোধ</option>
+                    <option value="withdrawal">উত্তোলন</option>
+                </select>
+
+                <input type="number" id="amount" placeholder="টাকার পরিমাণ" min="1">
+
+                <select id="transactionMonth">
+                    <option value="">মাস নির্বাচন করুন</option>
+                    <option>জানুয়ারি</option>
+  <option>ফেব্রুয়ারি</option>
+                    <option>মার্চ</option>
+                    <option>এপ্রিল</option>
+                    <option>মে</option>
+                    <option>জুন</option>
+                    <option>জুলাই</option>
+                    <option>আগস্ট</option>
+                    <option>সেপ্টেম্বর</option>
+                    <option>অক্টোবর</option>
+                    <option>নভেম্বর</option>
+                    <option>ডিসেম্বর</option>
+                </select>
+
+                <button onclick="addTransaction()">লেনদেন সংরক্ষণ</button>
+            </div>
+        </section>
+
+        <!-- Monthly Report -->
+        <section class="panel">
+            <div class="section-heading">
+                <h2>মাসভিত্তিক হিসাব</h2>
+                <select id="yearFilter" onchange="renderMonthlyReport()">
+                    <option value="2026">২০২৬</option>
+                    <option value="2027">২০২৭</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>মাস</th>
+                            <th>মোট জমা</th>
+                            <th>লোন প্রদান</th>
+                            <th>লোন পরিশোধ</th>
+                            <th>উত্তোলন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monthlyTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            © 2026 তাকওয়া সোসাইটি | সকল স্বত্ব সংরক্ষিত
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>                  
